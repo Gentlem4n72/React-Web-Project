@@ -8,16 +8,47 @@ import styles from "./AsteroidPage.module.css";
 export const AsteroidPage = () => {
     const { id } = useParams();
     const [asteroid, setAsteroid] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (id) {
-            AsteroidController.getAsteroidById(id)
-                .then(setAsteroid)
-                .catch(err => console.error(err));
+        if (!id) {
+            setError("Не указан идентификатор астероида.");
+            setIsLoading(false);
+            return;
         }
+    AsteroidController.getAsteroidById(id)
+            .then((result) => {
+                setAsteroid(result);
+            })
+            .catch(() => {
+                setError("Не удалось загрузить данные астероида.");
+            })
+            .finally(() => {
+                setIsLoading(false);
+            });
     }, [id]);
 
     if (!asteroid) return null;
+    
+    if (isLoading) {
+        return (
+            <>
+                <Header />
+                <div className={styles.container}>Загрузка...</div>
+                <Footer />
+            </>
+        );
+    }
+    if (error) {
+        return (
+            <>
+                <Header />
+                <div className={styles.container}>{error}</div>
+                <Footer />
+            </>
+        );
+    }
 
     return (
         <>

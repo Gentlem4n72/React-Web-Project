@@ -1,7 +1,8 @@
 import { NavLink } from 'react-router';
+import { memo } from 'react';
 import styles from './Header.module.css';
 
-export const Header = () => {
+export const Header = memo(() => {
     return (
         <div>
             <header className={styles.header}>
@@ -16,4 +17,6 @@ export const Header = () => {
             </header>
         </div>
     );
-};
+});
+
+Header.displayName = "Header";
