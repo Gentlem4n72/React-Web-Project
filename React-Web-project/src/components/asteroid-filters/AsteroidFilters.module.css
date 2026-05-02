@@ -1,0 +1,17 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 650px;
+    padding: 20px;
+}
+
+.option {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.selected {
+    cursor: pointer;
+    text-decoration: underline;
+}
